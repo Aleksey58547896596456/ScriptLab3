@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Loop - Задание выполнено</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin: 15px 0;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .results {
+            margin-top: 20px;
+        }
+        
+        .result-box {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .loading {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        .theory {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #ecf0f1;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Event Loop - Задание выполнено</h1>
+            <div class="subtitle">Реализация асинхронных запросов: коллбэки, промисы, async/await</div>
+        </header>
+        
+        <div class="content">
+            <div class="theory">
+                <h2>Теория: Event Loop</h2>
+                <p>Event Loop - это механизм, который позволяет JavaScript выполнять асинхронные операции без блокировки основного потока.</p>
+            </div>
+            
+            <div class="section">
+                <h2>Коллбэки (Callbacks)</h2>
+                <p>Получение данных с помощью функций обратного вызова</p>
+                
+                <div class="buttons">
+                    <button onclick="testPostsCallback()">/posts - сортировка по title</button>
+                    <button onclick="testCommentsCallback()">/comments - сортировка по автору</button>
+                </div>
+                
+                <div class="results">
+                    <div id="callback-results"></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Промисы (Promises)</h2>
+                <p>Получение данных с помощью промисов</p>
+                
+                <div class="buttons">
+                    <button onclick="testUsersPromise()">/users - выбранные поля</button>
+                    <button onclick="testTodosPromise()">/todos - незавершенные задачи</button>
+                </div>
+                
+                <div class="results">
+                    <div id="promise-results"></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Async/Await</h2>
+                <p>Современный способ работы с асинхронным кодом</p>
+                
+                <div class="buttons">
+                    <button onclick="testAllAsync()">Все операции сразу</button>
+                    <button onclick="testIndividualAsync()">Каждая операция отдельно</button>
+                </div>
+                
+                <div class="results">
+                    <div id="async-results"></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Полное тестирование</h2>
+                <p>Проверка всех функций одновременно</p>
+                
+                <div class="buttons">
+                    <button onclick="runFullTest()">Запустить полный тест</button>
+                    <button onclick="clearAll()">Очистить все результаты</button>
+                </div>
+                
+                <div class="results">
+                    <div id="full-test-results"></div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Задание по Event Loop и асинхронному JavaScript • JSONPlaceHolder API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
